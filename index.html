@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pick and Pay Hotel - Management System</title>
+    <meta name="description" content="Professional hotel management system for bookings, guests, housekeeping, billing and reports">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <h1>Pick & Pay Hotel</h1>
+                    <p>Management System</p>
+                </div>
+                <button id="toggle-sidebar" class="toggle-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <button class="nav-item active" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-section="bookings">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Bookings</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-section="guests">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Guest Registration</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-section="housekeeping">
+                            <i class="fas fa-broom"></i>
+                            <span>Housekeeping</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-section="billing">
+                            <i class="fas fa-receipt"></i>
+                            <span>Billing</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-section="reports">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Reports</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <p class="user-name">Admin User</p>
+                        <p class="user-role">Hotel Manager</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="content-section active">
+                <div class="section-header">
+                    <h1>Welcome to Pick & Pay Hotel Dashboard</h1>
+                    <p>Here's what's happening at your hotel today</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <i class="fas fa-calendar-check stat-icon primary"></i>
+                            <span class="stat-change positive">+12%</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value">127</h3>
+                            <p class="stat-label">Total Bookings</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <i class="fas fa-door-open stat-icon success"></i>
+                            <span class="stat-change positive">+5%</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value">23</h3>
+                            <p class="stat-label">Available Rooms</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <i class="fas fa-bed stat-icon warning"></i>
+                            <span class="stat-change positive">+8%</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value">77</h3>
+                            <p class="stat-label">Occupied Rooms</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <i class="fas fa-tasks stat-icon danger"></i>
+                            <span class="stat-change negative">-3%</span>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-value">12</h3>
+                            <p class="stat-label">Pending Tasks</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Revenue Overview</h2>
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="revenue-item">
+                                <span>Today's Revenue</span>
+                                <span class="revenue-amount">$15,420</span>
+                            </div>
+                            <div class="revenue-item">
+                                <span>Monthly Revenue</span>
+                                <span class="revenue-amount accent">$342,180</span>
+                            </div>
+                            <div class="progress-section">
+                                <div class="progress-label">
+                                    <span>Monthly Progress</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Occupancy Rate</h2>
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="occupancy-display">
+                                <div class="occupancy-rate">77%</div>
+                                <p>Current Occupancy</p>
+                            </div>
+                            <div class="occupancy-details">
+                                <div class="occupancy-item">
+                                    <span>Occupied</span>
+                                    <span>77 rooms</span>
+                                </div>
+                                <div class="occupancy-item">
+                                    <span>Available</span>
+                                    <span class="success">23 rooms</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Recent Activity</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p class="activity-title">New booking confirmed</p>
+                                    <p class="activity-subtitle">Room 205 - Sarah Wilson</p>
+                                </div>
+                                <span class="activity-time">2 mins ago</span>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon warning">
+                                    <i class="fas fa-broom"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p class="activity-title">Housekeeping task completed</p>
+                                    <p class="activity-subtitle">Room 102 cleaned by Alice Johnson</p>
+                                </div>
+                                <span class="activity-time">15 mins ago</span>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon primary">
+                                    <i class="fas fa-user-check"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p class="activity-title">Guest checked in</p>
+                                    <p class="activity-subtitle">Maria Garcia - Room 205</p>
+                                </div>
+                                <span class="activity-time">1 hour ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookings Section -->
+            <div id="bookings-section" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h1>Booking Management</h1>
+                        <p>Manage hotel reservations and guest bookings</p>
+                    </div>
+                    <button id="new-booking-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        New Booking
+                    </button>
+                </div>
+
+                <div id="booking-form" class="card" style="display: none;">
+                    <div class="card-header">
+                        <h2>Create New Booking</h2>
+                    </div>
+                    <div class="card-content">
+                        <form id="booking-form-element" class="form-grid">
+                            <div class="form-group">
+                                <label>Guest Name *</label>
+                                <input type="text" name="guestName" placeholder="Enter guest full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" name="email" placeholder="guest@example.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Check-in Date *</label>
+                                <input type="date" name="checkIn" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Check-out Date *</label>
+                                <input type="date" name="checkOut" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Room Type *</label>
+                                <select name="roomType" required>
+                                    <option value="">Select room type</option>
+                                    <option value="Standard Room">Standard Room</option>
+                                    <option value="Deluxe Suite">Deluxe Suite</option>
+                                    <option value="Executive Suite">Executive Suite</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Number of Guests</label>
+                                <input type="number" name="guests" min="1" max="4" value="1">
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    Create Booking
+                                </button>
+                                <button type="button" id="cancel-booking" class="btn btn-secondary">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Current Bookings</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Booking ID</th>
+                                        <th>Guest Name</th>
+                                        <th>Room</th>
+                                        <th>Check-in</th>
+                                        <th>Check-out</th>
+                                        <th>Guests</th>
+                                        <th>Status</th>
+                                        <th>Total</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bookings-table-body">
+                                    <!-- Sample data will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guest Registration Section -->
+            <div id="guests-section" class="content-section">
+                <div class="section-header">
+                    <h1>Guest Registration</h1>
+                    <p>Register new guests and manage guest information</p>
+                </div>
+
+                <div class="registration-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>New Guest Registration</h2>
+                        </div>
+                        <div class="card-content">
+                            <form id="guest-form">
+                                <div class="form-group">
+                                    <label>Full Name *</label>
+                                    <input type="text" name="fullName" placeholder="Enter guest's full name" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>ID/Passport Number *</label>
+                                    <input type="text" name="idPassport" placeholder="Enter ID or passport number" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Nationality *</label>
+                                    <select name="nationality" required>
+                                        <option value="">Select nationality</option>
+                                        <option value="American">American</option>
+                                        <option value="British">British</option>
+                                        <option value="Canadian">Canadian</option>
+                                        <option value="French">French</option>
+                                        <option value="German">German</option>
+                                        <option value="Spanish">Spanish</option>
+                                        <option value="Italian">Italian</option>
+                                        <option value="Japanese">Japanese</option>
+                                        <option value="Chinese">Chinese</option>
+                                        <option value="Indian">Indian</option>
+                                        <option value="Australian">Australian</option>
+                                        <option value="Brazilian">Brazilian</option>
+                                        <option value="Mexican">Mexican</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Email Address *</label>
+                                    <input type="email" name="email" placeholder="guest@example.com" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" name="phone" placeholder="+1-555-0123">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Booking ID (Optional)</label>
+                                    <input type="text" name="bookingId" placeholder="BK001">
+                                    <small>Link this guest to an existing booking</small>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary full-width">
+                                    <i class="fas fa-user-plus"></i>
+                                    Register Guest
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Registration Guidelines</h2>
+                        </div>
+                        <div class="card-content">
+                            <div class="guidelines-list">
+                                <div class="guideline-item">
+                                    <div class="guideline-icon primary">
+                                        <i class="fas fa-id-card"></i>
+                                    </div>
+                                    <div class="guideline-content">
+                                        <h3>Valid Identification</h3>
+                                        <p>All guests must provide a valid government-issued ID or passport</p>
+                                    </div>
+                                </div>
+
+                                <div class="guideline-item">
+                                    <div class="guideline-icon accent">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="guideline-content">
+                                        <h3>Contact Information</h3>
+                                        <p>Email address is required for booking confirmations and updates</p>
+                                    </div>
+                                </div>
+
+                                <div class="guideline-item">
+                                    <div class="guideline-icon success">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <div class="guideline-content">
+                                        <h3>Data Privacy</h3>
+                                        <p>All guest information is securely stored and protected</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stats-section">
+                                <h3>Registration Statistics</h3>
+                                <div class="stats-row">
+                                    <div class="stat">
+                                        <div class="stat-number primary" id="total-guests">156</div>
+                                        <div class="stat-text">Total Guests</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="stat-number accent">5</div>
+                                        <div class="stat-text">Today</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Registered Guests</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Guest ID</th>
+                                        <th>Full Name</th>
+                                        <th>ID/Passport</th>
+                                        <th>Nationality</th>
+                                        <th>Contact</th>
+                                        <th>Booking</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="guests-table-body">
+                                    <!-- Sample data will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Housekeeping Section -->
+            <div id="housekeeping-section" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h1>Housekeeping Management</h1>
+                        <p>Manage room cleaning assignments and track housekeeping tasks</p>
+                    </div>
+                    <button id="new-task-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        New Task
+                    </button>
+                </div>
+
+                <div id="task-form" class="card" style="display: none;">
+                    <div class="card-header">
+                        <h2>Create New Task</h2>
+                    </div>
+                    <div class="card-content">
+                        <form id="task-form-element">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Room Number *</label>
+                                    <select name="roomNumber" required>
+                                        <option value="">Select room</option>
+                                        <option value="101">101</option>
+                                        <option value="102">102</option>
+                                        <option value="103">103</option>
+                                        <option value="201">201</option>
+                                        <option value="202">202</option>
+                                        <option value="203">203</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Task Type *</label>
+                                    <select name="taskType" required>
+                                        <option value="">Select task type</option>
+                                        <option value="Standard Cleaning">Standard Cleaning</option>
+                                        <option value="Deep Cleaning">Deep Cleaning</option>
+                                        <option value="Maintenance">Maintenance</option>
+                                        <option value="Inspection">Inspection</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Assigned Staff *</label>
+                                    <select name="assignedTo" required>
+                                        <option value="">Select staff member</option>
+                                        <option value="Alice Johnson">Alice Johnson</option>
+                                        <option value="Bob Smith">Bob Smith</option>
+                                        <option value="Carol Davis">Carol Davis</option>
+                                        <option value="David Wilson">David Wilson</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Priority</label>
+                                    <select name="priority">
+                                        <option value="Low">Low</option>
+                                        <option value="Medium" selected>Medium</option>
+                                        <option value="High">High</option>
+                                        <option value="Urgent">Urgent</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label>Notes</label>
+                                    <textarea name="notes" placeholder="Additional instructions or notes"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    Create Task
+                                </button>
+                                <button type="button" id="cancel-task" class="btn btn-secondary">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Housekeeping Tasks</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Task ID</th>
+                                        <th>Room</th>
+                                        <th>Task Type</th>
+                                        <th>Assigned To</th>
+                                        <th>Priority</th>
+                                        <th>Status</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tasks-table-body">
+                                    <!-- Sample data will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing Section -->
+            <div id="billing-section" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h1>Billing & Invoicing</h1>
+                        <p>Generate invoices and manage guest billing</p>
+                    </div>
+                    <button id="new-invoice-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        New Invoice
+                    </button>
+                </div>
+
+                <div id="invoice-form" class="card" style="display: none;">
+                    <div class="card-header">
+                        <h2>Create New Invoice</h2>
+                    </div>
+                    <div class="card-content">
+                        <form id="invoice-form-element">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Booking ID *</label>
+                                    <select name="bookingId" required>
+                                        <option value="">Select booking</option>
+                                        <option value="BK001">BK001 - John Doe</option>
+                                        <option value="BK002">BK002 - Jane Smith</option>
+                                        <option value="BK003">BK003 - Michael Johnson</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Payment Method</label>
+                                    <select name="paymentMethod">
+                                        <option value="Cash">Cash</option>
+                                        <option value="Credit Card">Credit Card</option>
+                                        <option value="Debit Card">Debit Card</option>
+                                        <option value="Bank Transfer">Bank Transfer</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Room Charges</label>
+                                    <input type="number" name="roomCharges" step="0.01" placeholder="0.00">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Service Charges</label>
+                                    <input type="number" name="serviceCharges" step="0.01" placeholder="0.00">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Food & Beverage</label>
+                                    <input type="number" name="foodBeverage" step="0.01" placeholder="0.00">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Other Charges</label>
+                                    <input type="number" name="otherCharges" step="0.01" placeholder="0.00">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    Generate Invoice
+                                </button>
+                                <button type="button" id="cancel-invoice" class="btn btn-secondary">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Recent Invoices</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice ID</th>
+                                        <th>Booking ID</th>
+                                        <th>Guest Name</th>
+                                        <th>Room Charges</th>
+                                        <th>Additional</th>
+                                        <th>Tax</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="invoices-table-body">
+                                    <!-- Sample data will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reports-section" class="content-section">
+                <div class="section-header">
+                    <h1>Reports & Analytics</h1>
+                    <p>View hotel performance metrics and generate reports</p>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Occupancy Report</h2>
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="chart-placeholder">
+                                <div class="chart-bars">
+                                    <div class="chart-bar" style="height: 60%">
+                                        <span class="bar-label">Jan</span>
+                                    </div>
+                                    <div class="chart-bar" style="height: 75%">
+                                        <span class="bar-label">Feb</span>
+                                    </div>
+                                    <div class="chart-bar" style="height: 85%">
+                                        <span class="bar-label">Mar</span>
+                                    </div>
+                                    <div class="chart-bar" style="height: 70%">
+                                        <span class="bar-label">Apr</span>
+                                    </div>
+                                    <div class="chart-bar" style="height: 90%">
+                                        <span class="bar-label">May</span>
+                                    </div>
+                                    <div class="chart-bar" style="height: 77%">
+                                        <span class="bar-label">Jun</span>
+                                    </div>
+                                </div>
+                                <p class="chart-description">Monthly occupancy rates for 2024</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Revenue Report</h2>
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="revenue-stats">
+                                <div class="revenue-stat">
+                                    <h3>This Month</h3>
+                                    <p class="revenue-amount">$342,180</p>
+                                    <span class="growth positive">+15.3%</span>
+                                </div>
+                                <div class="revenue-stat">
+                                    <h3>Last Month</h3>
+                                    <p class="revenue-amount">$296,850</p>
+                                    <span class="growth positive">+8.7%</span>
+                                </div>
+                                <div class="revenue-stat">
+                                    <h3>YTD Total</h3>
+                                    <p class="revenue-amount">$1,842,300</p>
+                                    <span class="growth positive">+12.1%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Guest Statistics</h2>
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="guest-stats">
+                                <div class="guest-stat">
+                                    <div class="stat-circle">
+                                        <div class="stat-value">156</div>
+                                    </div>
+                                    <p>Total Guests</p>
+                                </div>
+                                <div class="guest-stat">
+                                    <div class="stat-circle">
+                                        <div class="stat-value">89%</div>
+                                    </div>
+                                    <p>Satisfaction Rate</p>
+                                </div>
+                                <div class="guest-stat">
+                                    <div class="stat-circle">
+                                        <div class="stat-value">42%</div>
+                                    </div>
+                                    <p>Return Guests</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Room Performance</h2>
+                            <i class="fas fa-bed"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Room Type</th>
+                                            <th>Total Rooms</th>
+                                            <th>Occupied</th>
+                                            <th>Available</th>
+                                            <th>Rate</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Standard Room</td>
+                                            <td>50</td>
+                                            <td>38</td>
+                                            <td>12</td>
+                                            <td>76%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Deluxe Suite</td>
+                                            <td>30</td>
+                                            <td>25</td>
+                                            <td>5</td>
+                                            <td>83%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Executive Suite</td>
+                                            <td>20</td>
+                                            <td>14</td>
+                                            <td>6</td>
+                                            <td>70%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
